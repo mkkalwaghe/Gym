@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Legacy Bodybuilding | Build Your Legacy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b; /* zinc-950 */
+            color: #f4f4f5; /* zinc-100 */
+        }
+        .text-lime-custom { color: #a3e635; }
+        .bg-lime-custom { background-color: #a3e635; }
+        .border-lime-custom { border-color: #a3e635; }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+            display: flex;
+            width: max-content;
+            animation: scroll 20s linear infinite;
+        }
+        .animate-scroll:hover {
+            animation-play-state: paused;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a3e635; }
+
+        .product-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hide { display: none; }
+        
+        /* Mobile menu transition */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+        }
+    </style>
+</head>
+<body class="selection:bg-lime-custom selection:text-black">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-lime-custom p-1.5 rounded-lg">
+                        <i data-lucide="zap" class="text-black w-6 h-6 fill-black"></i>
+                    </div>
+                    <span class="text-2xl font-black tracking-tighter uppercase italic">IRON LEGACY</span>
+                </div>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8 font-medium uppercase text-sm tracking-widest">
+                    <a href="#services" class="hover:text-lime-custom transition-colors">Services</a>
+                    <a href="#shop" class="hover:text-lime-custom transition-colors">Shop</a>
+                    <a href="#feedback" class="hover:text-lime-custom transition-colors">Results</a>
+                    <button class="bg-lime-custom text-black px-6 py-2.5 rounded-full font-bold hover:bg-lime-300 transition-all transform hover:scale-105">
+                        Join Now
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-white" id="menu-btn">
+                    <i data-lucide="menu" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobile-menu" class="md:hidden bg-zinc-900 border-b border-zinc-800">
+            <div class="p-4 space-y-4">
+                <a href="#services" class="block text-lg font-bold mobile-link">Services</a>
+                <a href="#shop" class="block text-lg font-bold mobile-link">Shop</a>
+                <a href="#feedback" class="block text-lg font-bold mobile-link">Results</a>
+                <button class="w-full bg-lime-custom text-black py-3 rounded-xl font-bold">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=2000" 
+                class="w-full h-full object-cover opacity-40 grayscale"
+                alt="Gym background"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950/50"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 bg-zinc-800/50 border border-zinc-700 rounded-full px-4 py-1.5 mb-6 backdrop-blur-sm">
+                <i data-lucide="flame" class="w-4 h-4 text-lime-custom"></i>
+                <span class="text-xs uppercase font-bold tracking-widest text-lime-custom">Master Your Physique</span>
+            </div>
+            <h1 class="text-5xl md:text-8xl font-black italic uppercase tracking-tighter leading-none mb-6">
+                Build Your <span class="text-lime-custom">Legacy</span>
+            </h1>
+            <p class="text-lg md:text-xl text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Science-based training, elite nutrition protocols, and a community of high-performers. Stop wishing. Start working.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-lime-custom text-black px-10 py-4 rounded-xl font-black uppercase text-lg hover:bg-lime-300 transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(163,230,53,0.3)]">
+                    Transform Now <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+                <button class="bg-transparent border-2 border-zinc-700 px-10 py-4 rounded-xl font-black uppercase text-lg hover:bg-white/5 transition-all">
+                    View Shop
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scrolling Stats Bar -->
+    <div class="bg-lime-custom py-6 overflow-hidden relative">
+        <div class="animate-scroll">
+            <!-- Repeated content for infinite loop effect -->
+            <div class="flex items-center gap-4 text-black font-black uppercase italic text-2xl mx-10">
+                <span>Scientific Coaching</span> <span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Pro Supplements</span> <span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Real Results</span>
+            </div>
+            <div class="flex items-center gap-4 text-black font-black uppercase italic text-2xl mx-10">
+                <span>Scientific Coaching</span> <span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Pro Supplements</span> <span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Real Results</span>
+            </div>
+            <div class="flex items-center gap-4 text-black font-black uppercase italic text-2xl mx-10">
+                <span>Scientific Coaching</span> <span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Pro Supplements</span> <span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Real Results</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-4 bg-zinc-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black italic uppercase mb-4 tracking-tight">Expert Coaching</h2>
+                <div class="w-24 h-1 bg-lime-custom mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group bg-zinc-900 border border-zinc-800 p-8 rounded-3xl hover:border-lime-custom/50 transition-all relative overflow-hidden">
+                    <div class="mb-6"><i data-lucide="users" class="w-8 h-8 text-lime-custom"></i></div>
+                    <h3 class="text-2xl font-black uppercase mb-2">1-on-1 Online Coaching</h3>
+                    <p class="text-lime-custom font-bold text-xl mb-4">$199/mo</p>
+                    <p class="text-zinc-400 mb-6 leading-relaxed">Fully personalized workout & nutrition plans with weekly check-ins.</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-custom"></i> Custom Macro Plan</li>
+                        <li class="flex items-center gap-2 text-sm text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-custom"></i> Form Analysis</li>
+                        <li class="flex items-center gap-2 text-sm text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-custom"></i> 24/7 Chat Support</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl border border-zinc-700 font-bold group-hover:bg-lime-custom group-hover:text-black transition-all">Get Started</button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-zinc-900 border border-zinc-800 p-8 rounded-3xl hover:border-lime-custom/50 transition-all relative overflow-hidden">
+                    <div class="mb-6"><i data-lucide="trophy" class="w-8 h-8 text-lime-custom"></i></div>
+                    <h3 class="text-2xl font-black uppercase mb-2">Competition Prep</h3>
+                    <p class="text-lime-custom font-bold text-xl mb-4">$299/mo</p>
+                    <p class="text-zinc-400 mb-6 leading-relaxed">Elite level coaching for athletes looking to step on stage.</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-custom"></i> Posing Sessions</li>
+                        <li class="flex items-center gap-2 text-sm text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-custom"></i> Peak Week Strategy</li>
+                        <li class="flex items-center gap-2 text-sm text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-custom"></i> Supplement Protocols</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl border border-zinc-700 font-bold group-hover:bg-lime-custom group-hover:text-black transition-all">Get Started</button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-zinc-900 border border-zinc-800 p-8 rounded-3xl hover:border-lime-custom/50 transition-all relative overflow-hidden">
+                    <div class="mb-6"><i data-lucide="dumbbell" class="w-8 h-8 text-lime-custom"></i></div>
+                    <h3 class="text-2xl font-black uppercase mb-2">Hypertrophy Program</h3>
+                    <p class="text-lime-custom font-bold text-xl mb-4">$49</p>
+                    <p class="text-zinc-400 mb-6 leading-relaxed">A 12-week brutal mass-building program for intermediate lifters.</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-custom"></i> PDF Download</li>
+                        <li class="flex items-center gap-2 text-sm text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-custom"></i> Exercise Library</li>
+                        <li class="flex items-center gap-2 text-sm text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-custom"></i> Progression Tracker</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl border border-zinc-700 font-bold group-hover:bg-lime-custom group-hover:text-black transition-all">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="shop" class="py-24 px-4 bg-zinc-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black italic uppercase mb-2 tracking-tight">The Armory</h2>
+                    <p class="text-zinc-400 uppercase tracking-widest text-sm font-bold">Premium gear and nutrition</p>
+                </div>
+                
+                <div class="flex gap-2 bg-zinc-950 p-1 rounded-xl border border-zinc-800 overflow-x-auto w-full md:w-auto" id="filter-container">
+                    <button data-filter="all" class="filter-btn active px-6 py-2 rounded-lg text-xs font-black uppercase transition-all whitespace-nowrap bg-lime-custom text-black">All</button>
+                    <button data-filter="supps" class="filter-btn px-6 py-2 rounded-lg text-xs font-black uppercase transition-all whitespace-nowrap text-zinc-500 hover:text-white">Supps</button>
+                    <button data-filter="apparel" class="filter-btn px-6 py-2 rounded-lg text-xs font-black uppercase transition-all whitespace-nowrap text-zinc-500 hover:text-white">Apparel</button>
+                    <button data-filter="gear" class="filter-btn px-6 py-2 rounded-lg text-xs font-black uppercase transition-all whitespace-nowrap text-zinc-500 hover:text-white">Gear</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card group" data-category="supps">
+                    <div class="relative aspect-[4/5] bg-zinc-800 rounded-2xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1593095191071-82b0fdd87a1c?auto=format&fit=crop&q=80&w=400" alt="Whey" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <button class="absolute bottom-4 right-4 bg-white text-black p-3 rounded-full shadow-xl translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-lg">Legacy Whey Protein</h3>
+                    <p class="text-lime-custom font-black">$54.99</p>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card group" data-category="apparel">
+                    <div class="relative aspect-[4/5] bg-zinc-800 rounded-2xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=400" alt="Tee" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <button class="absolute bottom-4 right-4 bg-white text-black p-3 rounded-full shadow-xl translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-lg">Oversized 'Hustle' Tee</h3>
+                    <p class="text-lime-custom font-black">$32.00</p>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card group" data-category="supps">
+                    <div class="relative aspect-[4/5] bg-zinc-800 rounded-2xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&q=80&w=400" alt="Pre" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <button class="absolute bottom-4 right-4 bg-white text-black p-3 rounded-full shadow-xl translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-lg">Pre-Workout Ignition</h3>
+                    <p class="text-lime-custom font-black">$44.99</p>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card group" data-category="gear">
+                    <div class="relative aspect-[4/5] bg-zinc-800 rounded-2xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=400" alt="Belt" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <button class="absolute bottom-4 right-4 bg-white text-black p-3 rounded-full shadow-xl translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-lg">Heavy Duty Lifting Belt</h3>
+                    <p class="text-lime-custom font-black">$65.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-zinc-900 rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 border border-zinc-800 overflow-hidden relative">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-lime-400/10 blur-[100px] rounded-full"></div>
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-black italic uppercase mb-6 tracking-tight leading-none">
+                            Hear From The <span class="text-lime-custom underline decoration-4 underline-offset-8">Iron Crew</span>
+                        </h2>
+                        <p class="text-zinc-400 text-lg mb-8 leading-relaxed">
+                            We don't just sell programs; we build physiques. Check out how our community is leveling up.
+                        </p>
+                        <div class="flex items-center gap-4 p-6 bg-zinc-950/50 rounded-2xl border border-zinc-800">
+                            <div class="flex -space-x-4" id="avatar-group">
+                                <!-- Generated avatars -->
+                            </div>
+                            <div>
+                                <p class="font-bold">500+ Transformations</p>
+                                <div class="flex gap-1 text-lime-custom" id="stars-display">
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Review 1 -->
+                        <div class="bg-zinc-950 p-6 rounded-2xl border border-zinc-800 relative group">
+                            <div class="flex gap-1 text-lime-custom mb-3">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            </div>
+                            <p class="text-zinc-300 italic mb-4 leading-relaxed">"The attention to detail in my prep was insane. Added 10lbs of stage weight in one year."</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-lime-custom rounded-full flex items-center justify-center text-black font-black text-xs">M</div>
+                                <div>
+                                    <p class="font-bold text-sm uppercase italic text-white">Marcus Chen</p>
+                                    <p class="text-xs text-zinc-500 uppercase tracking-widest">Classic Physique Athlete</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 2 -->
+                        <div class="bg-zinc-950 p-6 rounded-2xl border border-zinc-800 relative group">
+                            <div class="flex gap-1 text-lime-custom mb-3">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            </div>
+                            <p class="text-zinc-300 italic mb-4 leading-relaxed">"Finally a coach who understands busy schedules. Lost 20lbs while still eating out!"</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-lime-custom rounded-full flex items-center justify-center text-black font-black text-xs">S</div>
+                                <div>
+                                    <p class="font-bold text-sm uppercase italic text-white">Sarah Jenkins</p>
+                                    <p class="text-xs text-zinc-500 uppercase tracking-widest">Lifestyle Client</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 pt-24 pb-12 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="bg-lime-custom p-1.5 rounded-lg">
+                            <i data-lucide="zap" class="text-black w-6 h-6 fill-black"></i>
+                        </div>
+                        <span class="text-2xl font-black tracking-tighter uppercase italic">IRON LEGACY</span>
+                    </div>
+                    <p class="text-zinc-500 max-w-sm mb-6 leading-relaxed">
+                        The ultimate destination for those who demand more from their training. No fluff. No BS. Just results.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="p-3 bg-zinc-900 rounded-full hover:bg-lime-custom hover:text-black transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="p-3 bg-zinc-900 rounded-full hover:bg-lime-custom hover:text-black transition-all"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                        <a href="#" class="p-3 bg-zinc-900 rounded-full hover:bg-lime-custom hover:text-black transition-all"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-black uppercase italic mb-6 text-sm tracking-widest text-lime-custom">Company</h4>
+                    <ul class="space-y-3 text-zinc-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Our Story</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Join the Team</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-black uppercase italic mb-6 text-sm tracking-widest text-lime-custom">Legal</h4>
+                    <ul class="space-y-3 text-zinc-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Use</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-zinc-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] md:text-xs text-zinc-600 font-medium uppercase tracking-widest">
+                <p>© 2024 IRON LEGACY PERFORMANCE. ALL RIGHTS RESERVED.</p>
+                <div class="flex gap-6">
+                    <span>EST. 2024</span>
+                    <span>BUILT FOR CHAMPIONS</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuIcon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+            lucide.createIcons();
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // Product Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const products = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filterValue = btn.getAttribute('data-filter');
+
+                // Update Button UI
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-lime-custom', 'text-black');
+                    b.classList.add('text-zinc-500');
+                });
+                btn.classList.add('bg-lime-custom', 'text-black');
+                btn.classList.remove('text-zinc-500');
+
+                // Filter Cards
+                products.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.classList.remove('hide');
+                        // Small animation delay for appearance
+                        card.style.opacity = '0';
+                        setTimeout(() => card.style.opacity = '1', 50);
+                    } else {
+                        card.classList.add('hide');
+                    }
+                });
+            });
+        });
+
+        // Generate dynamic avatar group for feedback
+        const avatarGroup = document.getElementById('avatar-group');
+        for (let i = 1; i <= 4; i++) {
+            const div = document.createElement('div');
+            div.className = "w-12 h-12 rounded-full border-2 border-zinc-900 bg-zinc-700 flex items-center justify-center text-xs font-bold";
+            div.textContent = `U${i}`;
+            avatarGroup.appendChild(div);
+        }
+
+        // Smooth Scroll handling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
